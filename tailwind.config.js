@@ -7,21 +7,21 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Outfit', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
         outfit: ['Outfit', 'sans-serif'],
         inter: ['Inter', 'sans-serif'],
       },
       colors: {
         // Clean light color palette
         primary: {
-          50: '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
+          50: '#f5f2fb',
+          100: '#ebe5f8',
+          200: '#d7cbef',
           300: '#93c5fd',
           400: '#60a5fa',
           500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
+          600: '#5e499c',
+          700: '#4c3983',
           800: '#1e40af',
           900: '#1e3a8a',
         },

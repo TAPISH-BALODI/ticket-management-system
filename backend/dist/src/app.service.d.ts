@@ -45,7 +45,7 @@ export declare class AppService {
     getAgents(): Promise<(import("mongoose").Document<unknown, {}, Agents> & Agents & {
         _id: import("mongoose").Types.ObjectId;
     })[]>;
-    getTickets(req: any, page?: number, pageSize?: number): Promise<(import("mongoose").Document<unknown, {}, Tickets> & Tickets & {
+    getTickets(req: any, page?: number, pageSize?: number): Promise<(import("mongoose").FlattenMaps<Tickets> & {
         _id: import("mongoose").Types.ObjectId;
     })[]>;
     getTicketById(id: string): Promise<import("mongoose").Document<unknown, {}, Tickets> & Tickets & {

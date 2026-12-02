@@ -1,3 +1,4 @@
+import { workspaceTickets } from '../../utils/workspaceTickets';
 import React, { useState, useEffect } from 'react';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -29,9 +30,7 @@ const KanbanBoard = () => {
 
   const fetchTickets = async () => {
     try {
-      const response = await axios.get(`${process.env.REACT_APP_BASE_URL}/api/all-tickets`, {
-        params: filters
-      });
+      const rows = await workspaceTickets(filters);
       
       // Organize tickets by status
       const organized = {
@@ -41,7 +40,7 @@ const KanbanBoard = () => {
         'Done': []
       };
       
-      response.data.forEach(ticket => {
+      rows.forEach(ticket => {
         if (organized[ticket.status]) {
           organized[ticket.status].push(ticket);
         }

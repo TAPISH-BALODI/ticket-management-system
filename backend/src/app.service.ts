@@ -45,7 +45,9 @@ async getNextAgent(agents:Agents[]) {
   return agentWithLeastLoad;
 }
   async createTicket(ticket:Tickets) {
-    let availableAgents = await this.agentModel.find({active:true})
+    const availableAgents = await this.agentModel.find(ticket.assignedTo
+      ? { active: true, name: ticket.assignedTo }
+      : { active: true })
     if(availableAgents.length > 0) {
        const assignedAgent = await this.getNextAgent(availableAgents) as Agents;
     await this.agentModel.findOneAndUpdate({email:assignedAgent.email}, { $inc: { ticketCount: 1 } });
@@ -83,41 +85,12 @@ async getNextAgent(agents:Agents[]) {
     if (priority) query.priority = priority
     if (sprint) query['sprint.id'] = sprint
 
-    const sortOptions = {
-      dateCreated: 1, // Default sorting by dateCreated in ascending order
-      resolvedOn: 1,
-      priority: 1,
-      position: 1
-    }
-    if (sortBy && sortOptions[sortBy]) {
-      sortOptions[sortBy] = 'asc'
-    }
-    const skip = (page - 1) * pageSize;
-    console.log(query,"QUERY")
-    if(Object.keys(query).length>0)
-    {
-
-      const supportTickets = await this.ticketModel.find(query)
-      .skip(skip)
-        .limit(pageSize)
-        .sort(sortOptions[sortBy]='asc')
-        .exec()
-       
-  return supportTickets;
-
-    }
-    else
-    {
-      const supportTickets = await this.ticketModel.find()
-      .skip(skip)
-        .limit(pageSize)
-        .sort(sortBy?sortOptions[sortBy]='asc':'asc')
-        .exec()
-        console.log(supportTickets,"TICK")
-
-  return supportTickets;
-
-    }
+    const allowedSort = ['dateCreated', 'resolvedOn', 'priority', 'position'];
+    const field = allowedSort.includes(sortBy) ? sortBy : 'dateCreated';
+    const size = Math.min(1000, Math.max(1, Math.floor(Number(pageSize)) || 10));
+    const offset = (Math.max(1, Math.floor(Number(page)) || 1) - 1) * size;
+    return this.ticketModel.find(query).sort({ [field]: 1, _id: 1 })
+      .skip(offset).limit(size).lean().exec();
 
   }
 

@@ -1,3 +1,4 @@
+import { workspaceTickets } from '../../utils/workspaceTickets';
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -41,8 +42,8 @@ const AgentsView = () => {
 
   const fetchTickets = async () => {
     try {
-      const response = await axios.get(`${process.env.REACT_APP_BASE_URL}/api/all-tickets`);
-      setTickets(response.data);
+      const rows = await workspaceTickets();
+      setTickets(rows);
     } catch (error) {
       console.error('Error fetching tickets:', error);
     }

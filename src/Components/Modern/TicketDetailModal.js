@@ -6,7 +6,7 @@ import {
   FiCheckCircle
 } from 'react-icons/fi';
 import axios from 'axios';
-import * as moment from 'moment';
+import moment from 'moment';
 import eventBus from '../../utils/eventBus';
 
 const TicketDetailModal = ({ ticket, isOpen, onClose, onUpdate, agents }) => {
@@ -15,11 +15,31 @@ const TicketDetailModal = ({ ticket, isOpen, onClose, onUpdate, agents }) => {
   const [newComment, setNewComment] = useState('');
   const [newTag, setNewTag] = useState('');
 
+  const [handoffMessage, setHandoffMessage] = useState('');
+  const copyHandoff = async () => {
+    const lastComment = editedTicket.comments?.slice(-1)[0];
+    const lines = [
+      editedTicket.topic + ' (#' + ticket._id + ')',
+      [editedTicket.status, editedTicket.priority, editedTicket.assignedTo || 'Unassigned'].filter(Boolean).join(' · '),
+      editedTicket.description,
+      lastComment && 'Latest comment from ' + lastComment.author + ': ' + lastComment.content,
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.filter(Boolean).join('\n\n'));
+      setHandoffMessage('Copied to clipboard');
+    } catch {
+      setHandoffMessage('Clipboard unavailable in this browser');
+    }
+  };
+
   const handleSave = async () => {
     try {
+      const changes = Object.fromEntries(Object.entries(editedTicket).filter(
+        ([key, value]) => key !== 'comments' && value !== ticket[key]
+      ));
       await axios.put(
         `${process.env.REACT_APP_BASE_URL}/api/tickets/${ticket._id}`,
-        editedTicket
+        changes
       );
       setIsEditing(false);
       onUpdate();
@@ -35,13 +55,14 @@ const TicketDetailModal = ({ ticket, isOpen, onClose, onUpdate, agents }) => {
     if (!newComment.trim()) return;
     
     try {
-      await axios.post(
+      const { data } = await axios.post(
         `${process.env.REACT_APP_BASE_URL}/api/tickets/${ticket._id}/comments`,
         {
           author: editedTicket.assignedTo || 'Anonymous',
           content: newComment
         }
       );
+      setEditedTicket(current => ({ ...current, comments: data.comments }));
       setNewComment('');
       onUpdate();
       console.log('TicketDetailModal: Comment added, emitting ticketsUpdated event');
@@ -96,7 +117,7 @@ const TicketDetailModal = ({ ticket, isOpen, onClose, onUpdate, agents }) => {
           >
             {/* Header */}
             <div className={`border-l-8 ${getPriorityColor(editedTicket.priority)} p-6 rounded-t-2xl`}>
-              <div className="flex justify-between items-start mb-4">
+              <div className="flex flex-wrap justify-between items-start gap-2 mb-4">
                 <div className="flex-1">
                   {isEditing ? (
                     <input
@@ -109,6 +130,10 @@ const TicketDetailModal = ({ ticket, isOpen, onClose, onUpdate, agents }) => {
                     <h2 className="text-3xl font-bold text-gray-800 mb-2">{editedTicket.topic}</h2>
                   )}
                   
+                  <div className="mb-2 text-sm">
+                    <button type="button" className="text-primary-700 underline" onClick={copyHandoff}>Copy handoff</button>
+                    <span className="ml-2" role="status">{handoffMessage}</span>
+                  </div>
                   <div className="flex flex-wrap gap-2 items-center">
                     <span className={`badge badge-priority-${editedTicket.priority?.toLowerCase() || 'medium'}`} style={{color:"#000"}}>
                       <FiAlertCircle className="text-xs" />

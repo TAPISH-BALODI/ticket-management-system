@@ -27,7 +27,7 @@ let AppController = class AppController {
             res.send(result);
         }
         catch (error) {
-            res.send({ status: 'failed', error });
+            res.status(500).send({ status: 'failed' });
         }
     }
     async updateAgent(id, input, res, req) {
@@ -36,7 +36,7 @@ let AppController = class AppController {
             res.send(result);
         }
         catch (error) {
-            res.send({ status: 'failed', error });
+            res.status(500).send({ status: 'failed' });
         }
     }
     async deleteAgent(id, res, req) {
@@ -45,7 +45,7 @@ let AppController = class AppController {
             res.send(result);
         }
         catch (error) {
-            res.send({ status: 'failed', error });
+            res.status(500).send({ status: 'failed' });
         }
     }
     async createTicket(input, res, req) {
@@ -54,7 +54,7 @@ let AppController = class AppController {
             res.send(result);
         }
         catch (error) {
-            res.send({ status: 'failed', error });
+            res.status(500).send({ status: 'failed' });
         }
     }
     async updateTicket(id, input, res, req) {
@@ -63,7 +63,7 @@ let AppController = class AppController {
             res.send(result);
         }
         catch (error) {
-            res.send({ status: 'failed', error });
+            res.status(500).send({ status: 'failed' });
         }
     }
     async updateTicketPosition(id, body, res) {
@@ -72,7 +72,7 @@ let AppController = class AppController {
             res.send(result);
         }
         catch (error) {
-            res.send({ status: 'failed', error });
+            res.status(500).send({ status: 'failed' });
         }
     }
     async addComment(id, comment, res) {
@@ -81,7 +81,7 @@ let AppController = class AppController {
             res.send(result);
         }
         catch (error) {
-            res.send({ status: 'failed', error });
+            res.status(500).send({ status: 'failed' });
         }
     }
     async getAgents(res, req) {
@@ -90,7 +90,7 @@ let AppController = class AppController {
             res.send(result);
         }
         catch (error) {
-            res.send({ status: 'failed', error });
+            res.status(500).send({ status: 'failed' });
         }
     }
     async getTickets(res, req) {
@@ -100,7 +100,7 @@ let AppController = class AppController {
             res.send(result);
         }
         catch (error) {
-            res.send({ status: 'failed', error });
+            res.status(500).send({ status: 'failed' });
         }
     }
     async getTicketById(id, res) {
@@ -109,7 +109,7 @@ let AppController = class AppController {
             res.send(result);
         }
         catch (error) {
-            res.send({ status: 'failed', error });
+            res.status(500).send({ status: 'failed' });
         }
     }
     async migrateTicketStatuses(res) {
@@ -118,7 +118,7 @@ let AppController = class AppController {
             res.send(result);
         }
         catch (error) {
-            res.send({ status: 'failed', error });
+            res.status(500).send({ status: 'failed' });
         }
     }
     getHello() {

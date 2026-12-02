@@ -1,2 +1,3 @@
-declare const _default: (req: any, res: any) => Promise<any>;
+import express = require('express');
+declare const _default: (req: express.Request, res: express.Response) => Promise<any>;
 export default _default;

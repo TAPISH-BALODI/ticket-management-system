@@ -15,7 +15,7 @@ export class AppController {
       let result=await this.appService.createAgents(input);
       res.send(result);
     } catch (error) {
-      res.send({status:'failed',error})
+      res.status(500).send({status:'failed'})
     }
     
   }
@@ -26,7 +26,7 @@ export class AppController {
       let result = await this.appService.updateAgent(id, input);
       res.send(result);
     } catch (error) {
-      res.send({status:'failed', error});
+      res.status(500).send({status:'failed'});
     }
   }
 
@@ -36,7 +36,7 @@ export class AppController {
       let result = await this.appService.deleteAgent(id);
       res.send(result);
     } catch (error) {
-      res.send({status:'failed', error});
+      res.status(500).send({status:'failed'});
     }
   }
 
@@ -48,7 +48,7 @@ export class AppController {
         let result=await this.appService.createTicket(input);
         res.send(result);
     } catch (error) {
-      res.send({status:'failed',error});
+      res.status(500).send({status:'failed'});
     }
   }
 
@@ -58,7 +58,7 @@ export class AppController {
       let result = await this.appService.updateTicket(id, input);
       res.send(result);
     } catch (error) {
-      res.send({status:'failed', error});
+      res.status(500).send({status:'failed'});
     }
   }
 
@@ -68,7 +68,7 @@ export class AppController {
       let result = await this.appService.updateTicketPosition(id, body.status, body.position);
       res.send(result);
     } catch (error) {
-      res.send({status:'failed', error});
+      res.status(500).send({status:'failed'});
     }
   }
 
@@ -78,7 +78,7 @@ export class AppController {
       let result = await this.appService.addComment(id, comment);
       res.send(result);
     } catch (error) {
-      res.send({status:'failed', error});
+      res.status(500).send({status:'failed'});
     }
   }
 
@@ -91,7 +91,7 @@ export class AppController {
       res.send(result);
 
     } catch (error) { 
-      res.send({status:'failed',error})
+      res.status(500).send({status:'failed'})
     }
    
   }
@@ -106,7 +106,7 @@ export class AppController {
     res.send(result);
 
   } catch (error) {
-    res.send({status:'failed',error})
+    res.status(500).send({status:'failed'})
   }  
   
   }
@@ -117,7 +117,7 @@ export class AppController {
       let result = await this.appService.getTicketById(id);
       res.send(result);
     } catch (error) {
-      res.send({status:'failed', error});
+      res.status(500).send({status:'failed'});
     }
   }
 
@@ -127,7 +127,7 @@ export class AppController {
       let result = await this.appService.migrateTicketStatuses();
       res.send(result);
     } catch (error) {
-      res.send({status:'failed', error});
+      res.status(500).send({status:'failed'});
     }
   }
 

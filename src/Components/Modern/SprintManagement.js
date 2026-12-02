@@ -1,3 +1,4 @@
+import { workspaceTickets } from '../../utils/workspaceTickets';
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import {
@@ -5,7 +6,6 @@ import {
   FiFilter, FiList
 } from 'react-icons/fi';
 import { BsLightningChargeFill } from 'react-icons/bs';
-import axios from 'axios';
 import * as moment from 'moment';
 import eventBus from '../../utils/eventBus';
 
@@ -51,20 +51,20 @@ const SprintManagement = () => {
   const fetchTickets = async () => {
     try {
       console.log('SprintManagement: Fetching tickets from:', `${process.env.REACT_APP_BASE_URL}/api/all-tickets`);
-      const response = await axios.get(`${process.env.REACT_APP_BASE_URL}/api/all-tickets`);
-      console.log('SprintManagement: Received', response.data.length, 'tickets');
+      const rows = await workspaceTickets();
+      console.log('SprintManagement: Received', rows.length, 'tickets');
       
       // Log sample ticket to see date format
-      if (response.data.length > 0) {
+      if (rows.length > 0) {
         console.log('SprintManagement: Sample ticket:', {
-          id: response.data[0]._id,
-          topic: response.data[0].topic,
-          dateCreated: response.data[0].dateCreated,
-          dateCreatedType: typeof response.data[0].dateCreated
+          id: rows[0]._id,
+          topic: rows[0].topic,
+          dateCreated: rows[0].dateCreated,
+          dateCreatedType: typeof rows[0].dateCreated
         });
       }
       
-      setTickets(response.data);
+      setTickets(rows);
     } catch (error) {
       console.error('SprintManagement: Error fetching tickets:', error);
     }
