@@ -247,17 +247,17 @@ const SprintManagement = () => {
         </div>
 
         {/* Sprint Type Selector */}
-        <div className="glass-card p-4 flex gap-4 items-center">
+        <div className="glass-card p-4 flex flex-wrap gap-4 items-center">
           <FiFilter className="text-gray-500 text-xl" />
           
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             {['weekly', 'monthly', 'quarterly'].map((type) => (
               <motion.button
                 key={type}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setSelectedSprintType(type)}
-                className={`px-6 py-2 rounded-lg font-semibold transition-all ${
+                className={`px-3 sm:px-6 py-2 rounded-lg font-semibold transition-all ${
                   selectedSprintType === type
                     ? 'bg-primary-600 text-white shadow-md'
                     : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-300'
